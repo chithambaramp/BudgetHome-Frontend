@@ -52,20 +52,119 @@
   display: flex;
   align-items: center;
   justify-content: center;
+
+  perspective: 900px;
+  margin-bottom: 28px;
 }
 
 .logo-circle {
+  position: relative;
+
   width: 90px;
   height: 90px;
+
   border-radius: 30px;
-  background: rgba(255, 255, 255, 0.16);
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   font-size: 38px;
-  margin-bottom: 28px;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+
+  background: linear-gradient(145deg,
+      rgba(255, 255, 255, 0.22),
+      rgba(255, 255, 255, 0.07));
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 15px 35px rgba(20, 10, 70, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+
+  transform-style: preserve-3d;
+
+  animation:
+    wallet3DRotate 8s ease-in-out infinite,
+    walletFloat 4s ease-in-out infinite;
+
+  transition:
+    box-shadow 0.4s ease,
+    background 0.4s ease;
+}
+
+/* Wallet icon depth */
+
+.logo-circle i {
+  transform: translateZ(25px);
+
+  text-shadow:
+    0 5px 12px rgba(30, 10, 80, 0.2);
+
+  transition:
+    transform 0.4s ease,
+    text-shadow 0.4s ease;
+}
+
+/* Elegant hover interaction */
+
+.logo-circle {
+  box-shadow:
+    0 25px 55px rgba(20, 10, 70, 0.3),
+    0 0 35px rgba(196, 181, 253, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.logo-circle-wrapper:hover .logo-circle {
+  animation-play-state: paused;
+
+  box-shadow:
+    0 25px 55px rgba(20, 10, 70, 0.3),
+    0 0 35px rgba(196, 181, 253, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.logo-circle-wrapper:hover .logo-circle i {
+  transform: translateZ(35px) scale(1.08);
+
+  text-shadow:
+    0 8px 20px rgba(30, 10, 80, 0.3);
+}
+
+/* 3D rotation */
+
+@keyframes wallet3DRotate {
+  from {
+    transform: rotateY(0deg);
+  }
+
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+/* Gentle floating */
+
+@keyframes walletFloat {
+
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -7px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-circle {
+    animation: none;
+  }
 }
 
 .brand-section h1 {
